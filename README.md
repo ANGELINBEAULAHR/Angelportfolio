@@ -1,36 +1,72 @@
-# Angelin Beaulah R — Portfolio
 
-A static site: `index.html` plus the `assets/` folder. No build step.
+# Angelin Beaulah R | Developer Portfolio
 
-## 1. Make the contact form deliver to your inbox (2 minutes, one time)
-Messages go through FormSubmit to **angelinbeaulahr71@gmail.com**.
-1. Deploy the site (steps below).
-2. Open the live site and send yourself one test message from the form.
-3. FormSubmit emails you an activation link. Click it once.
-After that, every message from a visitor arrives in your Gmail, with their address set as Reply-To.
-It only works on the hosted site (https), not when you open index.html as a file.
+Welcome to my personal developer portfolio! This repository contains my portfolio website, showcasing my technical skills, projects, internship experiences, certifications, and journey as a Computer Science Engineering student.
 
-## 2. Put it on GitHub
-```
-cd portfolio
-git init
-git add .
-git commit -m "Portfolio"
-git branch -M main
-git remote add origin https://github.com/ANGELINBEAULAHR/<repo-name>.git
-git push -u origin main
-```
-(Create an empty repo on github.com first. Name it `ANGELINBEAULAHR.github.io` to get https://angelinbeaulahr.github.io.)
+## 🌐 Live Portfolio
 
-## 3. Deploy (pick one)
-- **GitHub Pages:** repo Settings > Pages > Deploy from branch > `main` / root.
-- **Vercel:** vercel.com > Add New Project > import the repo > Deploy.
-- **Netlify:** app.netlify.com/drop, drag the folder in.
+Coming Soon!
 
-## 4. Share it
-Add the live link to your LinkedIn profile (Contact info > Website, and Featured) and to your GitHub profile README.
+## 👩‍💻 About Me
 
-## Edit later
-- Project screenshots: replace `assets/project-1.jpg` (Lumora), `project-2.jpg` (Election Insights), `project-3.jpg` (Hybrid IDS).
-- Email address: change `EMAIL` near the top of the main script in `index.html`.
-- Font: the page asks for "Aalto Display" first and falls back to Bricolage Grotesque. Add an `@font-face` for it if you have the font file.
+I am Angelin Beaulah R, a Computer Science and Engineering student passionate about software development, Artificial Intelligence, Full-Stack Development, and emerging technologies.
+
+I enjoy building practical solutions, exploring new technologies, and continuously improving my technical and problem-solving skills.
+
+## 🛠️ Tech Stack
+
+- **Languages:** Java, Python, JavaScript, SQL
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** Java, JDBC, REST APIs
+- **Database:** MySQL, PostgreSQL
+- **AI & Data:** Machine Learning, Generative AI, Azure Databricks
+- **Tools:** Git, GitHub, VS Code, Docker
+
+## 🚀 Featured Projects
+
+### 1. Lumora – Smart Study Notebook
+A browser-based study platform that transforms learning materials into structured topics, key terms, concept maps, flashcards, MCQs, and personalized study plans.
+
+### 2. Election Insights India
+An interactive data analytics dashboard that explores Indian election data through visualizations, insights, and statistical analysis.
+
+### 3. Intelligent Hybrid Intrusion Detection System
+A machine-learning-based cybersecurity solution that combines Suricata, Wazuh, and XGBoost to detect, classify, and visualize potential network security threats.
+
+## 💼 Internship Experience
+
+- **Lennox India Technology Centre** – IT Intern (Digital Technologies & Data Analytics)
+- **Pinnacle Labs** – Java Developer Intern
+- **Approtech Solutions** – Full Stack Developer Intern
+
+## 📜 Certifications
+
+- AWS Academy Cloud Foundations
+- Google Cloud Generative AI
+- Tata Generative AI
+- Cisco Introduction to Cybersecurity
+- Infosys Python Certification
+- NPTEL Programming in Java
+- NPTEL Software Testing
+
+## 🎯 Areas of Interest
+
+- Software Engineering
+- Java Development
+- Full-Stack Development
+- Artificial Intelligence & Machine Learning
+- Generative AI
+- Cloud Computing
+- Cybersecurity
+
+## 📫 Connect With Me
+
+- **GitHub:** https://github.com/ANGELINBEAULAHR
+- **LinkedIn:** Add your LinkedIn profile URL
+- **Email:** angelinbeaulahr71@gmail.com
+
+---
+
+⭐ Thank you for visiting my portfolio repository!
+
+*Designed and developed by Angelin Beaulah R.*
