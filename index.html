@@ -529,7 +529,7 @@ body.txt #dot,body.txt #ring{opacity:0!important}
     <div class="f-card">
       <h3>Say hi, I read every message</h3>
       <p class="sub">Leave your email and a note. I will reply.</p>
-      <form id="cform" action="https://formsubmit.co/angelinbeaulahr71@gmail.com" method="POST" target="contact-response" novalidate>
+      <form id="cform" action="https://formsubmit.co/angelinbeaulah04@gmail.com" method="POST" target="contact-response" novalidate>
         <div style="display:grid;gap:12px">
           <div class="fld"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
           <div class="fld"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" placeholder="Hi Angelin, I would love to talk about…" required></textarea></div>
@@ -544,7 +544,7 @@ body.txt #dot,body.txt #ring{opacity:0!important}
         </div>
       </form>
       <iframe id="contact-response" name="contact-response" title="Contact form response" hidden></iframe>
-      <div class="f-links"><a href="mailto:angelinbeaulahr71@gmail.com">Email</a><a href="https://www.linkedin.com/in/angelin-beaulah" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ANGELINBEAULAHR" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div class="f-links"><a href="mailto:angelinbeaulah04@gmail.com">Email</a><a href="https://www.linkedin.com/in/angelin-beaulah" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ANGELINBEAULAHR" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
   </div>
   <div class="f-bottom"><span>© 2026 Angelin Beaulah R</span><span>Chennai, India</span></div>
@@ -558,7 +558,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const P={x:-9999,y:-9999};
-const EMAIL='angelinbeaulahr71@gmail.com';
+const EMAIL='angelinbeaulah04@gmail.com';
 /* FormSubmit requires one-time inbox activation before it forwards messages. */
 const ROLES=['solving problems with data','building full-stack apps','shipping things on the cloud','figuring out how LLMs think','leading teams and speaking up'];
 
@@ -759,7 +759,7 @@ $('#sayhi').addEventListener('click',()=>{setTimeout(()=>{const i=$('#c-email');
   form.elements.namedItem('_replyto').value=email;
   form.elements.namedItem('_next').value=new URL('contact-success.html',location.href).href;
   pending=true;
-  sendTimer=setTimeout(()=>{if(!pending)return;pending=false;btn.disabled=false;say("We couldn't confirm delivery. Please check your inbox before trying again.")},20000);
+  sendTimer=setTimeout(()=>{if(!pending)return;pending=false;btn.disabled=false;say('Unable to send right now. Please try again later.')},20000);
   try{form.submit()}catch(error){pending=false;clearTimeout(sendTimer);btn.disabled=false;say('Unable to send your message right now. Please try again.');console.error('Contact form submission failed:',error)}
  })})();
 

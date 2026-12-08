@@ -59,7 +59,7 @@ A machine-learning-based cybersecurity solution that combines Suricata, Wazuh, a
 
 - **GitHub:** https://github.com/ANGELINBEAULAHR
 - **LinkedIn:** Add your LinkedIn profile URL
-- **Email:** angelinbeaulahr71@gmail.com
+- **Email:** angelinbeaulah04@gmail.com
 
 ---
 
