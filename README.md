@@ -3,10 +3,6 @@
 
 Welcome to my personal developer portfolio! This repository contains my portfolio website, showcasing my technical skills, projects, internship experiences, certifications, and journey as a Computer Science Engineering student.
 
-## 🌐 Live Portfolio
-
-Coming Soon!
-
 ## 👩‍💻 About Me
 
 I am Angelin Beaulah R, a Computer Science and Engineering student passionate about software development, Artificial Intelligence, Full-Stack Development, and emerging technologies.
