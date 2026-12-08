@@ -53,6 +53,8 @@ body.lock{overflow:hidden}
 #ring{width:38px;height:38px;border:1.5px solid rgba(159,240,192,.6);transition:width .25s,height .25s,background .25s,opacity .3s}
 #ring.big{width:70px;height:70px;background:rgba(159,240,192,.12)}
 #bg{position:fixed;inset:0;width:100%;max-width:100%;height:100%;z-index:0;pointer-events:none}
+.sent-popup{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:50%;z-index:100000;width:min(440px,calc(100% - 32px));padding:16px 20px;border:1px solid rgba(159,240,192,.5);border-radius:16px;background:var(--surface);color:var(--ink);font-weight:700;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4),var(--glow);opacity:0;transform:translate(-50%,-12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.sent-popup.show{opacity:1;transform:translate(-50%,0)}
 
 /* nav */
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;justify-content:center;padding-block:14px}
@@ -346,6 +348,7 @@ body.txt #dot,body.txt #ring{opacity:0!important}
 <body>
 <div id="prog"></div><div id="dot"></div><div id="ring"></div>
 <canvas id="bg"></canvas>
+<div class="sent-popup" id="sentPopup" role="status" aria-live="polite" aria-hidden="true">Message sent! Thanks for connecting!</div>
 
 <nav><div class="pill" id="pill">
   <a href="#home" class="on">Home</a><a href="#skills">Skills</a><a href="#about">About me</a><a href="#education">Education</a><a href="#internship">Internship</a><a href="#projects">Projects</a><a href="#certs">Certificates</a><a href="#connect">Connect</a>
@@ -724,25 +727,37 @@ $('#sayhi').addEventListener('click',()=>{setTimeout(()=>{const i=$('#c-email');
 
 /* ---------- contact form ---------- */
 (function(){
- const form=$('#cform'),st=$('#status'),btn=$('#send');
- function say(html){st.innerHTML=html}
- function copyText(t,done){const ok=()=>done&&done();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>fallback())}else fallback();
-  function fallback(){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(_){}ta.remove()}}
+ const form=$('#cform'),st=$('#status'),btn=$('#send'),popup=$('#sentPopup');
+ let popupTimer;
+ function say(message){st.textContent=message}
+ function showSentPopup(){
+  clearTimeout(popupTimer);
+  popup.classList.add('show');
+  popup.setAttribute('aria-hidden','false');
+  popupTimer=setTimeout(()=>{popup.classList.remove('show');popup.setAttribute('aria-hidden','true')},4000)
+ }
  form.addEventListener('submit',async e=>{e.preventDefault();
   const email=form.email.value.trim(),msg=form.message.value.trim();
   if(form.botcheck.value)return;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('Please enter a valid email so I can reply.');form.email.focus();return}
   if(msg.length<5){say('Please write a short message first.');form.message.focus();return}
   btn.disabled=true;say('Sending…');
-  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
+  try{
    const res=await fetch(ENDPOINT,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:email,message:msg,_subject:'New portfolio message from '+email,_replyto:email,_template:'table',_captcha:'false',_honey:''})});
-   clearTimeout(to);const j=await res.json().catch(()=>({}));
-   if(res.ok&&(j.success===true||j.success==='true')){say('Sent! Your message is in my inbox. I will reply soon.');form.reset();btn.disabled=false;return}}catch(_){}
-  const subj='Portfolio message from '+email,body=msg+'\n\nReply to: '+email;
-  const a=document.createElement('a');a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  say('Direct sending is not available here, so your email app should open with this message ready to send to <code>'+EMAIL+'</code>. If nothing opens, <button type="button" id="cpy">copy message</button>');
-  const c=$('#cpy');if(c)c.addEventListener('click',()=>copyText('To: '+EMAIL+'\nSubject: '+subj+'\n\n'+body,()=>{c.textContent='Copied ✓'}));
-  btn.disabled=false})})();
+   const result=await res.json();
+   if(!res.ok||!(result.success===true||result.success==='true'))throw new Error('The email service rejected the submission.');
+   say('');
+   showSentPopup();
+   form.reset();
+  }catch(error){
+   console.error('Contact form submission failed:',error);
+   say(error.name==='AbortError'?'Sending timed out. Please try again.':'Unable to send your message right now. Please try again.');
+  }finally{
+   clearTimeout(to);
+   btn.disabled=false;
+  }
+ })})();
 
 /* ---------- footer punch sheet ---------- */
 const SAGE='#95bfa0';
